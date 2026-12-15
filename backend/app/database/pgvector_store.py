@@ -15,8 +15,37 @@ from langchain_core.documents import Document
 from loguru import logger
 
 from app.config import settings
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
 from app.database.postgres import _clean_dsn, _schema_name
 from app.database.vector_store import make_embeddings
+
+
+_SSLMODES = {"disable", "allow", "prefer", "require", "verify-ca", "verify-full"}
+
+
+def _libpq_dsn(dsn: str) -> str:
+    """Connection string for psycopg (libpq).
+
+    asyncpg accepts ``?ssl=require`` but libpq only knows ``sslmode``, so an
+    asyncpg-style URL would stop the app at start-up. Turn ``ssl`` into ``sslmode``.
+    """
+    parts = urlsplit(_clean_dsn(dsn))
+    query = parse_qsl(parts.query)
+    keys = {k for k, _ in query}
+    out = []
+    for k, v in query:
+        if k == "ssl":
+            if "sslmode" in keys:
+                continue
+            v = v.lower()
+            v = "require" if v in {"true", "1", "on", "yes"} else ("disable" if v in {"false", "0", "off", "no"} else v)
+            if v not in _SSLMODES:
+                v = "require"
+            out.append(("sslmode", v))
+        else:
+            out.append((k, v))
+    return urlunsplit(parts._replace(query=urlencode(out)))
 
 
 def _vector(values: List[float]) -> str:
@@ -42,7 +71,7 @@ class PgVectorStore:
     def _connect(self) -> psycopg.Connection:
         # Neon's direct endpoint (as the asyncpg pool uses): its "-pooler" endpoint would
         # drop the search_path set below between statements
-        conn = psycopg.connect(_clean_dsn(settings.DATABASE_URL), autocommit=True, prepare_threshold=None)
+        conn = psycopg.connect(_libpq_dsn(settings.DATABASE_URL), autocommit=True, prepare_threshold=None)
         conn.execute(f'SET search_path TO "{_schema_name()}", public')
         return conn
 
