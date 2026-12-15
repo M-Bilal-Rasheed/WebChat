@@ -99,6 +99,7 @@ The whole app (API, dashboard, widget) deploys to Vercel as one project; `vercel
 1. Import the repository in Vercel. Leave the framework preset on **Other**; `vercel.json` sets the build.
 2. Add the environment variables: `DATABASE_URL`, `GROQ_API_KEY`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CRON_SECRET` (any random string), and `SITE_URL` (your Vercel address).
    With `ENVIRONMENT=production`, also set `TRUSTED_HOSTS` and `CORS_ORIGINS` to your Vercel domain.
+   Also set `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`: the installed Python packages are larger than Vercel's standard 500 MB function limit. Do not copy `VECTOR_STORE_PROVIDER`, `EMBEDDINGS_PROVIDER` or `FAISS_INDEX_PATH` from a local `.env`.
 3. Deploy. The tables, and the `vector` extension for pgvector, are created on the first request.
 
 How it runs on Vercel:
