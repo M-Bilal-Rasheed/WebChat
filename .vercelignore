@@ -1,0 +1,18 @@
+# Never uploaded to Vercel
+.env
+.env.*
+!.env.example
+**/.env
+backend/venv/
+backend/data/
+backend/logs/
+backend/tests/
+backend/.pytest_cache/
+frontend/node_modules/
+frontend/tests/
+e2e/
+screenshots/
+.claude/
+**/__pycache__/
+*.log
+*.pgdata/

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "rm -rf public && mkdir -p public && cp -r frontend/css frontend/js frontend/widget frontend/favicon.svg public/",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300,
+      "includeFiles": "{backend/app/**,frontend/*.html,frontend/favicon.svg,frontend/widget/**}",
+      "excludeFiles": "{backend/venv/**,backend/tests/**,backend/data/**,backend/logs/**,frontend/node_modules/**,frontend/tests/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
+  ],
+  "headers": [
+    {
+      "source": "/widget/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ],
+  "crons": [
+    { "path": "/api/cron/crawl", "schedule": "0 3 * * *" }
+  ]
+}

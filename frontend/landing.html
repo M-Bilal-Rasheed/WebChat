@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WebChat · Answers from your own pages, a person when it matters</title>
+  <meta name="description" content="WebChat answers your website visitors from your own pages and documents, shows the source, and lets you or your staff take over the chat when a visitor wants a real person.">
+  <link rel="canonical" href="__SITE_URL__/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:title" content="WebChat · Answers from your own pages">
+  <meta property="og:description" content="Answers from your own pages, with the source attached. You take over the chat when a visitor wants a real person.">
+  <meta property="og:site_name" content="WebChat">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/landing.css?v=minimal-1">
+</head>
+<body class="landing" data-webchat-landing>
+
+  <header class="nav-bar">
+    <div class="wrap nav">
+      <a class="logo" href="/" aria-label="WebChat home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/></svg>
+        <span>WebChat</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="landing-nav-menu" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <nav class="nav-menu" id="landing-nav-menu" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#handoff">Live handoff</a>
+        <a href="#faq">FAQ</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="nav-signin" href="/login">Sign in</a>
+        <a class="btn btn-dark btn-sm" href="/signup">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <a class="pill" href="#how-it-works"><span class="pill-dot"></span>Open source · MIT licensed</a>
+        <h1>Answers from your own pages.<br><span class="serif">A person when it matters.</span></h1>
+        <p class="lede">WebChat answers every visitor from your website and documents with the source attached, and hands the chat to you the moment someone wants a real person.</p>
+        <div class="ctas">
+          <a class="btn btn-dark" href="/signup">Get started free <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+
+      <!-- The webchat: visitor → your pages → you -->
+      <div class="wrap">
+        <div class="stage" id="stage" aria-label="Animated example: a visitor question is answered from your pages, then handed to a person">
+          <div class="stage-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="stage-url">kestrelphysio.com</span>
+            <span class="stage-status" id="stage-status">Idle</span>
+          </div>
+
+          <div class="lanes">
+            <!-- Lane 1: the visitor -->
+            <div class="lane" id="lane-visitor">
+              <p class="lane-label"><span>01</span>Visitor</p>
+              <div class="chat" id="chat"></div>
+            </div>
+
+            <!-- Lane 2: your pages -->
+            <div class="lane" id="lane-pages">
+              <p class="lane-label"><span>02</span>Your pages</p>
+              <ul class="pages" id="pages">
+                <li><span class="pg-ic"></span>Home<em>/</em></li>
+                <li><span class="pg-ic"></span>Treatments<em>/treatments</em></li>
+                <li><span class="pg-ic"></span>Prices<em>prices.pdf</em></li>
+                <li data-hit><span class="pg-ic"></span>Opening hours<em>/hours</em></li>
+                <li><span class="pg-ic"></span>Parking<em>/visit</em></li>
+              </ul>
+              <p class="pages-meta" id="pages-meta">184 passages indexed</p>
+            </div>
+
+            <!-- Lane 3: you -->
+            <div class="lane" id="lane-you">
+              <p class="lane-label"><span>03</span>You</p>
+              <div class="queue" id="queue">
+                <div class="q-empty" id="q-empty">No one waiting</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- the webchat line -->
+          <svg class="wire" id="wire" aria-hidden="true" preserveAspectRatio="none">
+            <path id="wire-path" d=""/>
+            <circle id="wire-dot" r="5"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Live in an afternoon.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal">
+            <span class="step-n">01</span>
+            <h3>Add your website</h3>
+            <p>WebChat reads your pages and the PDF, Word, text and Markdown files you upload. Re-reads run daily, weekly or monthly so answers stay current.</p>
+          </li>
+          <li class="reveal">
+            <span class="step-n">02</span>
+            <h3>Share a link or add it to your site</h3>
+            <p>Share your chat link or QR code anywhere, or paste one line of code into your website. Pick the colour, greeting and corner in the dashboard.</p>
+          </li>
+          <li class="reveal">
+            <span class="step-n">03</span>
+            <h3>You reply when it can’t</h3>
+            <p>When a visitor asks for a person, the chat appears in your dashboard with everything said so far, and you or your support staff reply live.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Features</p>
+          <h2>Everything a reply needs. <span class="serif muted">Nothing it doesn’t.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><h3>Answers with sources</h3><p>Each reply links the page or file it came from, so visitors can check it.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4"/></svg><h3>Your documents</h3><p>Upload price lists, policies and guides. They are searched alongside your pages.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4"/></svg><h3>Trained answers</h3><p>Write the exact reply for questions that matter, or save one from a past chat.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 3 6"/></svg><h3>Human handoff</h3><p>A live queue for your agents, with business hours and an offline message.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg><h3>Chat link and QR code</h3><p>No website needed: share a chat link or print a QR code for your shop or clinic.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Allowed websites</h3><p>List your websites and the chatbot answers only there, so a copied embed code is useless.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>Conversations</h3><p>Search, tag, add notes, set priority and export every chat.</p></article>
+          <article class="cell reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Analytics</h3><p>See what visitors ask, which pages answer them and how often a person had to step in.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HANDOFF ============ -->
+    <section class="section" id="handoff">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">When a visitor wants a real person</p>
+          <h2>You take over from your dashboard.</h2>
+          <p class="body-copy">A visitor taps <strong>Talk to a person</strong>, or the answer is not in your pages. The chat moves to the Handoffs page of your dashboard with the whole conversation, and you, or a support agent you added, reply to the visitor live. Outside business hours the visitor sees your offline message instead.</p>
+          <ul class="ticks">
+            <li>Add support agents and they see new chats and the ones they took</li>
+            <li>As the site owner you see every chat on your sites</li>
+            <li>Visitors can leave and come back: your reply is waiting in their chat</li>
+          </ul>
+        </div>
+        <div class="queue-card reveal" aria-label="Example handoff queue">
+          <div class="queue-head"><span>Handoffs <i>· Kestrel Physio</i></span><span class="tag tag-wait">1 waiting</span></div>
+          <div class="queue-row"><span class="av">CM</span><div><b>Claire Morgan</b><span>Can my insurer pay you directly?</span></div><em class="wait">2 min</em></div>
+          <div class="queue-row"><span class="av">V4</span><div><b>Visitor 4821</b><span>I need to move Thursday’s appointment</span></div><em class="live">Amira</em></div>
+          <div class="queue-row"><span class="av">TR</span><div><b>Tom Reid</b><span>Is the clinic step-free from the car park?</span></div><em>Resolved</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow">Questions</p>
+          <h2>Before you start.</h2>
+        </div>
+        <div class="faqs reveal">
+          <details><summary>What happens when WebChat does not know the answer?</summary><p>It says it is not sure instead of guessing, and the visitor can ask for a person. Answers only come from your pages, your documents and the trained answers you write.</p></details>
+          <details><summary>Which files can I upload?</summary><p>PDF, Word, plain text and Markdown. They are split into passages and searched together with your website pages.</p></details>
+          <details><summary>Is it really free?</summary><p>Yes. WebChat is MIT licensed. You pay only for your own server and, if you use one, a hosted model through OpenRouter or Groq.</p></details>
+          <details><summary>Can I change how the widget looks?</summary><p>Set the colour, title, greeting, position and quick questions per site. You can also replace or hide the footer line.</p></details>
+          <details><summary>Who can see the conversations?</summary><p>Admins see every site. Site owners see their own sites. Support agents see only the sites they are assigned to.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section cta">
+      <div class="wrap reveal">
+        <h2>Let your website answer.<br><span class="serif">You step in when it counts.</span></h2>
+        <div class="ctas center">
+          <a class="btn btn-dark" href="/signup">Get started free <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/login">Sign in</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="logo small"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/></svg>WebChat · MIT licensed · LedgerGeeks</span>
+      <span><a href="/login">Sign in</a><a href="/api/docs">API reference</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    /* ---------- mobile menu ---------- */
+    var toggle = document.getElementById('nav-toggle');
+    var menu = document.getElementById('landing-nav-menu');
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('open', !open);
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { toggle.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); }
+    });
+
+    /* ---------- reveal on scroll ---------- */
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (n) { n.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function (n, i) { n.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(n); });
+    }
+
+    /* ---------- the webchat animation ---------- */
+    var stage = document.getElementById('stage');
+    var chat = document.getElementById('chat');
+    var pages = document.getElementById('pages');
+    var meta = document.getElementById('pages-meta');
+    var queue = document.getElementById('queue');
+    var qEmpty = document.getElementById('q-empty');
+    var status = document.getElementById('stage-status');
+    var wire = document.getElementById('wire');
+    var path = document.getElementById('wire-path');
+    var dot = document.getElementById('wire-dot');
+    var lanes = { visitor: document.getElementById('lane-visitor'), pages: document.getElementById('lane-pages'), you: document.getElementById('lane-you') };
+    var Q = 'Can I walk in on Saturday morning?';
+    var A = 'Saturday clinics run 09:00 – 13:00 and are by appointment only, so walk-ins can’t be seen. You can book online up to two hours before a slot.';
+    var timers = [];
+    var raf = 0;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function add(parent, tag, cls, html) {
+      var n = document.createElement(tag); n.className = cls; if (html != null) n.innerHTML = html;
+      parent.appendChild(n);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { n.classList.add('show'); }); });
+      return n;
+    }
+    function setStatus(t, live) { status.textContent = t; status.classList.toggle('live', !!live); }
+    function focus(name) { Object.keys(lanes).forEach(function (k) { lanes[k].classList.toggle('on', k === name); }); }
+
+    /* centre of a lane's label, relative to the stage */
+    function anchor(lane) {
+      var s = stage.getBoundingClientRect(), r = lane.querySelector('.lane-label').getBoundingClientRect();
+      return { x: r.left - s.left + 8, y: r.top - s.top + r.height / 2 };
+    }
+    function stacked() { return getComputedStyle(stage.querySelector('.lanes')).gridTemplateColumns.split(' ').length < 3; }
+    function travel(from, to, ms) {
+      cancelAnimationFrame(raf);
+      if (reduce || stacked()) { wire.classList.remove('run'); return; }
+      var a = anchor(lanes[from]), b = anchor(lanes[to]);
+      var s = stage.getBoundingClientRect();
+      wire.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
+      var lift = 34;
+      path.setAttribute('d', 'M' + a.x + ' ' + a.y + ' C' + a.x + ' ' + (a.y - lift) + ' ' + b.x + ' ' + (b.y - lift) + ' ' + b.x + ' ' + b.y);
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+      wire.classList.add('run');
+      var t0 = performance.now();
+      (function step(now) {
+        var t = Math.min(1, (now - t0) / ms), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        var p = path.getPointAtLength(e * len);
+        dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+        path.style.strokeDashoffset = len * (1 - e);
+        if (t < 1) raf = requestAnimationFrame(step);
+        else later(function () { wire.classList.remove('run'); }, 380);
+      })(t0);
+    }
+    function type(n, text, speed, done) {
+      var words = text.split(' ');
+      words.forEach(function (_, i) { later(function () { n.textContent = words.slice(0, i + 1).join(' '); }, i * speed); });
+      later(done || function () {}, words.length * speed);
+    }
+
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      cancelAnimationFrame(raf); wire.classList.remove('run');
+      chat.innerHTML = '';
+      Array.prototype.forEach.call(queue.querySelectorAll('.q-row'), function (n) { n.remove(); });
+      qEmpty.classList.remove('gone');
+      Array.prototype.forEach.call(pages.children, function (li) { li.classList.remove('scan', 'hit'); });
+      meta.textContent = '184 passages indexed';
+      focus(null); setStatus('Idle');
+    }
+
+    function finalFrame() {
+      add(chat, 'div', 'msg q show', Q);
+      add(chat, 'div', 'msg a show', A + '<a class="src">↗ Opening hours</a>');
+      add(chat, 'div', 'msg agent show', '<span>Amira · Kestrel Physio</span>I can hold the 10:15 slot for you if you like');
+      pages.querySelector('[data-hit]').classList.add('hit');
+      qEmpty.classList.add('gone');
+      add(queue, 'div', 'q-row show', '<span class="av">V</span><div><b>Visitor 4821</b><span>Can I walk in on Saturday…</span></div><em class="live">Amira</em>');
+      setStatus('Agent live', true);
+    }
+
+    function play() {
+      reset();
+      if (reduce) { finalFrame(); return; }
+      // 1. the visitor asks
+      later(function () { focus('visitor'); setStatus('Visitor typing'); var q = add(chat, 'div', 'msg q', ''); type(q, Q, 70); }, 400);
+      // 2. webchat to your pages
+      later(function () { setStatus('Searching your pages'); travel('visitor', 'pages', 900); }, 1500);
+      later(function () {
+        focus('pages');
+        var items = Array.prototype.slice.call(pages.children);
+        items.forEach(function (li, i) {
+          later(function () { items.forEach(function (x) { x.classList.remove('scan'); }); li.classList.add('scan'); }, i * 260);
+        });
+        later(function () { items.forEach(function (x) { x.classList.remove('scan'); }); pages.querySelector('[data-hit]').classList.add('hit'); meta.textContent = 'Found on Opening hours'; }, items.length * 260 + 80);
+      }, 2450);
+      // 3. the answer comes back with its source
+      later(function () { setStatus('Answering'); travel('pages', 'visitor', 900); }, 4100);
+      later(function () {
+        focus('visitor');
+        var a = add(chat, 'div', 'msg a', '');
+        type(a, A, 42, function () {
+          var src = document.createElement('a'); src.className = 'src'; src.textContent = '↗ Opening hours'; a.appendChild(src);
+          // 4. the visitor wants a person
+          later(function () {
+            var b = add(chat, 'button', 'msg-btn', 'Talk to a person'); b.type = 'button'; b.tabIndex = -1;
+            later(function () { b.classList.add('press'); setStatus('Handing off'); travel('visitor', 'you', 1000); }, 700);
+            later(function () {
+              focus('you'); qEmpty.classList.add('gone');
+              var row = add(queue, 'div', 'q-row', '<span class="av">V</span><div><b>Visitor 4821</b><span>Can I walk in on Saturday…</span></div><em class="wait">Waiting</em>');
+              later(function () { row.querySelector('em').className = 'live'; row.querySelector('em').textContent = 'Amira'; setStatus('Agent live', true); }, 1100);
+              later(function () { travel('you', 'visitor', 900); }, 1500);
+              later(function () { focus('visitor'); b.remove(); add(chat, 'div', 'msg agent', '<span>Amira · Kestrel Physio</span>I can hold the 10:15 slot for you if you like'); }, 2450);
+              later(play, 7200);
+            }, 1750);
+          }, 500);
+        });
+      }, 5050);
+    }
+
+    /* play only while the stage is on screen */
+    var playing = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        var vis = en[0].isIntersecting;
+        if (vis && !playing) { playing = true; play(); }
+        else if (!vis && playing) { playing = false; reset(); finalFrame(); }
+      }, { threshold: 0.25 }).observe(stage);
+    } else { play(); }
+  })();
+  </script>
+
+  <!-- Live widget: loads only when DEMO_SITE_ID is set in backend/.env -->
+  <script>
+  (function () {
+    var siteId = '__DEMO_SITE_ID__';
+    if (!siteId) return;
+    var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    var apiUrl = isLocal ? location.origin : '__SITE_URL__';
+    window.__webchatEmbed = { siteId: siteId, apiUrl: apiUrl };
+    var s = document.createElement('script');
+    s.async = false;
+    s.dataset.siteId = siteId;
+    s.dataset.apiUrl = apiUrl;
+    s.src = apiUrl + '/widget/chatbot.js';
+    if (!isLocal) {
+__WIDGET_SRI_JS__
+    }
+    document.head.appendChild(s);
+  })();
+  </script>
+</body>
+</html>

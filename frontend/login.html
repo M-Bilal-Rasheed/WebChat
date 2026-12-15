@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>Login - WebChat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --accent: #ff4f00;
+            --ink: #0a0a0a;
+            --ink-2: #404040;
+            --ink-3: #737373;
+            --ink-4: #a3a3a3;
+            --line: #ebebeb;
+            --bg-2: #fafaf9;
+            --danger: #dc2626;
+            --ease: cubic-bezier(.2, .7, .2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; min-height: 100vh; min-height: 100dvh; display: flex; background: #fff; color: var(--ink); -webkit-font-smoothing: antialiased; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+        [hidden] { display: none !important; }
+
+        /* left: the brand panel */
+        .login-branding { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 56px; background: var(--bg-2); border-right: 1px solid var(--line); }
+        .login-branding::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#efefee 1px, transparent 1px), linear-gradient(90deg, #efefee 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 20%, transparent 75%); pointer-events: none; }
+        .branding-top { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+        .branding-logo { display: inline-grid; place-items: center; color: var(--accent); }
+        .branding-logo svg { width: 22px; height: 22px; }
+        .branding-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+        .branding-content { position: relative; max-width: 460px; }
+        .branding-subtitle { font-size: clamp(34px, 3.6vw, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 36px; text-wrap: balance; }
+        .branding-points { list-style: none; display: grid; gap: 14px; color: var(--ink-3); font-size: 14.5px; }
+        .branding-points li { display: flex; gap: 12px; align-items: baseline; }
+        .branding-points li::before { content: ""; flex: none; width: 14px; height: 1.5px; background: var(--accent); transform: translateY(-4px); }
+        .branding-foot { position: relative; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: var(--ink-4); display: flex; align-items: center; gap: 10px; }
+        .branding-foot i { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px #dcfce7; }
+
+        /* right: the form */
+        .login-form-panel { width: 540px; display: flex; flex-direction: column; justify-content: center; padding: 56px; background: #fff; }
+        .login-form-container { max-width: 360px; width: 100%; margin: 0 auto; animation: rise .6s var(--ease) both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        .login-header { margin-bottom: 32px; }
+        .login-header h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 6px; }
+        .login-header p { color: var(--ink-3); font-size: 14.5px; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); margin-bottom: 7px; }
+        .input-wrapper { position: relative; }
+        .input-wrapper svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink-4); pointer-events: none; }
+        .form-group input { width: 100%; height: 44px; padding: 0 14px 0 38px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14.5px; background: #fff; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+        .form-group input:hover { border-color: #d4d4d4; }
+        .form-group input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(10, 10, 10, .06); }
+        .form-group input::placeholder { color: var(--ink-4); }
+
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 24px; }
+        .checkbox-wrapper { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .checkbox-wrapper input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--ink); }
+        .checkbox-wrapper span { font-size: 13.5px; color: var(--ink-2); }
+        .forgot-link { font-size: 13.5px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color .15s; }
+        .forgot-link:hover { text-decoration-color: var(--ink); }
+        .field-hint { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+        #forgot-help { margin: -12px 0 20px; }
+        .auth-switch { margin-top: 24px; text-align: center; font-size: 13.5px; color: var(--ink-3); }
+        .auth-switch a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+        .auth-switch a:hover { text-decoration-color: var(--ink); }
+
+        .alert { padding: 11px 13px; border-radius: 10px; font-size: 13.5px; margin-bottom: 20px; display: none; align-items: center; gap: 10px; }
+        .alert.show { display: flex; }
+        .alert-error { background: #fef2f2; color: var(--danger); border: 1px solid #fee2e2; }
+        .alert-error svg { flex-shrink: 0; width: 16px; height: 16px; }
+
+        .btn { width: 100%; height: 44px; padding: 0 20px; border: 0; border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color .15s, transform .15s; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { filter: brightness(1.25); }
+        .btn-primary:active { transform: scale(.99); }
+        .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+        .btn-spinner { display: none; }
+        .btn.loading .btn-text { display: none; }
+        .btn.loading .btn-spinner { display: flex; align-items: center; gap: 8px; }
+        .spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 1024px) {
+            .login-branding { display: none; }
+            .login-form-panel { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .login-form-panel { padding: 40px 24px; }
+            .form-options { flex-direction: column; gap: 14px; align-items: flex-start; }
+        }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+<body>
+    <!-- Left Branding Panel -->
+    <div class="login-branding">
+        <a class="branding-top" href="/">
+            <span class="branding-logo" id="branding-logo">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="3" fill="currentColor"/><circle cx="19" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"/></svg>
+            </span>
+            <span class="branding-title" id="branding-title">WebChat</span>
+        </a>
+        <div class="branding-content">
+            <p class="branding-subtitle" id="branding-subtitle">Every answer, from your own pages</p>
+            <ul class="branding-points">
+                <li>Answers from your own pages, with the source attached</li>
+                <li>A live queue when a visitor asks for a person</li>
+                <li>Conversations, live chat and analytics in one place</li>
+            </ul>
+        </div>
+        <p class="branding-foot"><i></i>Open source · MIT licensed</p>
+    </div>
+
+    <!-- Right Login Form Panel -->
+    <div class="login-form-panel">
+        <div class="login-form-container">
+            <div class="login-header">
+                <h1 id="auth-title">Welcome back</h1>
+                <p id="auth-subtitle">Sign in to access your dashboard</p>
+            </div>
+
+            <form id="login-form">
+                <div class="alert alert-error" id="login-error">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span id="error-message"></span>
+                </div>
+
+                <div class="form-group" id="signup-name-group" hidden>
+                    <label for="signup-name">Your name</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="signup-name" placeholder="Sara Malik" autocomplete="name" maxlength="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-email">Email address</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <input type="email" id="login-email" placeholder="Enter your email" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                    <p class="field-hint" id="signup-password-hint" hidden>At least 8 characters, with an uppercase letter, a lowercase letter and a number.</p>
+                </div>
+
+                <div class="form-options" id="login-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remember-me">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link" id="forgot-link" aria-expanded="false" aria-controls="forgot-help">Forgot password?</a>
+                </div>
+                <p class="field-hint" id="forgot-help" hidden>Team members: ask the site owner to set a new password for you under Team. Site owners: ask <span id="forgot-contact">your WebChat administrator</span>.</p>
+
+                <button type="submit" class="btn btn-primary" id="login-btn">
+                    <span class="btn-text">Sign in</span>
+                    <span class="btn-spinner">
+                        <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25"/>
+                            <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <span id="auth-loading-text">Signing in...</span>
+                    </span>
+                </button>
+            </form>
+
+            <p class="auth-switch" id="auth-switch">New to WebChat? <a href="/signup">Create an account</a></p>
+
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin + '/api';
+
+        // Check if already logged in
+        const token = localStorage.getItem('token');
+        if (token) {
+            window.location.href = '/app';
+        }
+
+        // Load platform white-label settings
+        async function loadBranding() {
+            try {
+                const response = await fetch(`${API_BASE}/platform/whitelabel`);
+                if (response.ok) {
+                    const config = await response.json();
+                    
+                    // Update branding elements
+                    if (config.app_name) {
+                        document.getElementById('branding-title').textContent = config.app_name;
+                        // Keep the sign-up title on /signup (this runs after the fetch resolves)
+                        document.title = window.location.pathname.replace(/\/$/, '') === '/signup'
+                            ? `Create your account - ${config.app_name}`
+                            : `Login - ${config.app_name}`;
+                    }
+                    if (config.login_title) {
+                        document.getElementById('branding-title').textContent = config.login_title;
+                    }
+                    if (config.login_subtitle) {
+                        document.getElementById('branding-subtitle').textContent = config.login_subtitle;
+                    }
+                    if (config.logo_url) {
+                        const logoEl = document.getElementById('branding-logo');
+                        logoEl.innerHTML = `<img src="${config.logo_url}" alt="Logo" style="max-width: 28px; max-height: 28px;">`;
+                    }
+                    if (config.primary_color) {
+                        document.documentElement.style.setProperty('--primary', config.primary_color);
+                    }
+                    if (config.support_email) {
+                        const mail = document.createElement('a');
+                        mail.href = `mailto:${config.support_email}`;
+                        mail.textContent = config.support_email;
+                        document.getElementById('forgot-contact').replaceChildren(mail);
+                    }
+                    if (config.favicon_url) {
+                        let favicon = document.querySelector("link[rel='icon']");
+                        if (!favicon) {
+                            favicon = document.createElement('link');
+                            favicon.rel = 'icon';
+                            document.head.appendChild(favicon);
+                        }
+                        favicon.href = config.favicon_url;
+                    }
+                }
+            } catch (e) {
+                console.log('Could not load branding:', e);
+            }
+        }
+
+        document.getElementById('forgot-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            const help = document.getElementById('forgot-help');
+            help.hidden = !help.hidden;
+            e.currentTarget.setAttribute('aria-expanded', String(!help.hidden));
+        });
+
+        loadBranding();
+
+        // /signup opens this page in sign-up mode
+        const isSignup = window.location.pathname.replace(/\/$/, '') === '/signup';
+        if (isSignup) {
+            document.title = 'Create your account - WebChat';
+            document.getElementById('auth-title').textContent = 'Create your account';
+            document.getElementById('auth-subtitle').textContent = 'Add your website, and WebChat starts answering your visitors.';
+            document.getElementById('signup-name-group').hidden = false;
+            document.getElementById('signup-name').required = true;
+            document.getElementById('signup-password-hint').hidden = false;
+            document.getElementById('login-options').hidden = true;
+            const pw = document.getElementById('login-password');
+            pw.autocomplete = 'new-password';
+            pw.placeholder = 'Choose a password';
+            document.querySelector('#login-btn .btn-text').textContent = 'Create account';
+            document.getElementById('auth-loading-text').textContent = 'Creating account...';
+            document.getElementById('auth-switch').innerHTML = 'Already have an account? <a href="/login">Sign in</a>';
+        }
+
+        function errorText(data, fallback) {
+            const d = data && data.detail;
+            if (Array.isArray(d)) return d.map(x => String(x.msg || '').replace(/^Value error, /, '')).filter(Boolean).join(' ') || fallback;
+            return d || fallback;
+        }
+
+        // Handle login / sign-up form submission
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('login-btn');
+            const errorEl = document.getElementById('login-error');
+            const errorMsg = document.getElementById('error-message');
+            
+            btn.classList.add('loading');
+            btn.disabled = true;
+            errorEl.classList.remove('show');
+
+            try {
+                const payload = {
+                    email: document.getElementById('login-email').value.trim(),
+                    password: document.getElementById('login-password').value
+                };
+                if (isSignup) payload.name = document.getElementById('signup-name').value.trim();
+                const response = await fetch(`${API_BASE}/auth/${isSignup ? 'signup' : 'login'}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(errorText(data, isSignup ? 'Could not create the account' : 'Invalid email or password'));
+                }
+
+                localStorage.setItem('token', data.access_token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                
+                // Handle remember me
+                if (!isSignup && document.getElementById('remember-me').checked) {
+                    localStorage.setItem('remember_email', document.getElementById('login-email').value);
+                } else if (!isSignup) {
+                    localStorage.removeItem('remember_email');
+                }
+
+                window.location.href = '/app';
+
+            } catch (error) {
+                errorMsg.textContent = error.message;
+                errorEl.classList.add('show');
+            } finally {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+            }
+        });
+
+        // Restore remembered email
+        const rememberedEmail = localStorage.getItem('remember_email');
+        if (rememberedEmail && !isSignup) {
+            document.getElementById('login-email').value = rememberedEmail;
+            document.getElementById('remember-me').checked = true;
+        }
+    </script>
+</body>
+</html>

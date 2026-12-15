@@ -1,0 +1,104 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+.env/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.cursor/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+*.min.js.map
+
+# Misc
+*.bak
+*.tmp
+*.temp
+
+# Local PostgreSQL data for database tests
+backend/tests/database/.pgdata/
+
+# Local data (vector index, uploads)
+backend/data/
+
+# Claude Code
+.claude/
+
+# Embedded test database
+*.pgdata/
+
+# Test coverage output
+coverage/
+
+# TypeScript / Next.js build files (playbook defaults)
+*.tsbuildinfo
+next-env.d.ts
+
+
+# Kept locally, not published
+e2e/
+screenshots/
+
+# Vercel
+.vercel/
+public/
