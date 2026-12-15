@@ -16,3 +16,7 @@ screenshots/
 **/__pycache__/
 *.log
 *.pgdata/
+
+# Local-only Python packages (PyTorch, FAISS, pytest): Vercel must use the root requirements.txt
+backend/requirements.txt
+backend/pytest.ini
